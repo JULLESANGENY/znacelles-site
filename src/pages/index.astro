@@ -964,6 +964,52 @@
       background-color: #ffffff;
     }
 
+    .local-seo-links {
+      margin-top: 38px;
+      padding-top: 28px;
+      border-top: 1px solid var(--clr-border);
+    }
+
+    .local-seo-links-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--clr-navy);
+      margin-bottom: 14px;
+    }
+
+    .local-seo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .local-seo-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #ffffff;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--clr-navy);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .local-seo-pill:hover {
+      border-color: var(--clr-red);
+      color: var(--clr-red);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 900px) {
+      .local-seo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* SECTION FORMULAIRE & CONTACT */
     .contact-layout {
       display: grid;
@@ -1914,6 +1960,18 @@
             </div>
           </div>
         </div>
+
+        <div class="local-seo-links">
+          <h3 class="local-seo-links-title">Pages dédiées par secteur et spécialité (Gironde &amp; 47m)</h3>
+          <div class="local-seo-grid">
+            <a href="/location-nacelle-bordeaux/" class="local-seo-pill"><span>Camion nacelle Bordeaux (33000)</span><span>→</span></a>
+            <a href="/location-nacelle-merignac/" class="local-seo-pill"><span>Camion nacelle Mérignac (33700)</span><span>→</span></a>
+            <a href="/location-nacelle-gironde/" class="local-seo-pill"><span>Camion nacelle Gironde (Arcachon, Libourne)</span><span>→</span></a>
+            <a href="/nacelle-grande-hauteur-47m/" class="local-seo-pill"><span>Nacelle Grande Hauteur 47 mètres</span><span>→</span></a>
+            <a href="/nacelle-electricite-bt-ht/" class="local-seo-pill"><span>Nacelle Habilitation Électrique BT/HT</span><span>→</span></a>
+            <a href="/nacelle-elagage-toiture-facade/" class="local-seo-pill"><span>Nacelle Élagage, Toiture &amp; Façade</span><span>→</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2148,9 +2206,9 @@
         <div class="footer-col">
           <h4>Prestations</h4>
           <ul class="footer-links-list">
-            <li><a href="#prestations">Camion Nacelle avec Chauffeur</a></li>
-            <li><a href="#prestations">Interventions Grandes Hauteurs</a></li>
-            <li><a href="#prestations">Habilitations Électriques BT &amp; HT</a></li>
+            <li><a href="/nacelle-grande-hauteur-47m/">Nacelle Grande Hauteur 47m</a></li>
+            <li><a href="/nacelle-electricite-bt-ht/">Habilitations Électriques BT &amp; HT</a></li>
+            <li><a href="/nacelle-elagage-toiture-facade/">Élagage, Toiture &amp; Façade</a></li>
             <li><a href="#prestations">Accès Centrales Nucléaires</a></li>
           </ul>
         </div>
@@ -2158,9 +2216,9 @@
         <div class="footer-col">
           <h4>Secteurs</h4>
           <ul class="footer-links-list">
-            <li><a href="#secteurs">Mérignac (33700)</a></li>
-            <li><a href="#secteurs">Bordeaux Métropole</a></li>
-            <li><a href="#secteurs">Gironde (33)</a></li>
+            <li><a href="/location-nacelle-merignac/">Camion nacelle Mérignac (33700)</a></li>
+            <li><a href="/location-nacelle-bordeaux/">Camion nacelle Bordeaux (33000)</a></li>
+            <li><a href="/location-nacelle-gironde/">Camion nacelle Gironde (33)</a></li>
             <li><a href="#secteurs">Nouvelle-Aquitaine &amp; France</a></li>
           </ul>
         </div>
@@ -2417,6 +2475,10 @@
 
       // Comptage page vue & visiteur unique (session)
       trackEvent('visites');
+      if ((window.location.hostname === 'www.znacelles.fr' || window.location.hostname === 'znacelles.fr') && !navigator.webdriver) {
+        ping('page_accueil_total');
+        ping('page_accueil_' + monthKey);
+      }
       try {
         if (!sessionStorage.getItem('zn_session_counted')) {
           sessionStorage.setItem('zn_session_counted', '1');
