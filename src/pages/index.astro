@@ -1004,6 +1004,75 @@
       transform: translateY(-1px);
     }
 
+    /* RAPPEL EXPRESS 1-CLIC DANS LE HERO */
+    .quick-callback-box {
+      margin: 18px 0 22px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--clr-red);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-callback-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--clr-navy);
+      margin-bottom: 8px;
+    }
+
+    .quick-callback-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .quick-callback-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--clr-text-main);
+    }
+
+    .quick-callback-btn {
+      padding: 10px 16px;
+      background: var(--clr-red);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .quick-callback-btn:hover {
+      background: var(--clr-red-hover);
+    }
+
+    .quick-callback-msg {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #15803d;
+    }
+
+    @media (max-width: 560px) {
+      .quick-callback-form {
+        flex-direction: column;
+      }
+      .quick-callback-btn {
+        width: 100%;
+      }
+    }
+
     @media (max-width: 900px) {
       .local-seo-grid {
         grid-template-columns: 1fr;
@@ -1620,6 +1689,19 @@
               </a>
             </div>
 
+            <div class="quick-callback-box">
+              <label for="quick-tel-hero" class="quick-callback-label">⚡ Sur chantier ? Laissez votre numéro, rappel gratuit sous 15 min :</label>
+              <form id="form-quick-callback" class="quick-callback-form">
+                <input type="hidden" name="_subject" value="URGENT - Rappel Express (Accueil) - Site Z Nacelles" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="Source" value="Rappel Express Hero Accueil" />
+                <input type="tel" id="quick-tel-hero" name="Téléphone à rappeler" class="quick-callback-input" placeholder="Votre 06 ou 07 (ex: 06 12 34 56 78)" required autocomplete="tel" />
+                <button type="submit" class="quick-callback-btn" id="btn-quick-callback">Me rappeler →</button>
+              </form>
+              <div id="quick-callback-msg" class="quick-callback-msg"></div>
+            </div>
+
             <div class="hero-guarantees-grid">
               <div class="hero-guarantee-card">
                 <strong>Chauffeur CACES® inclus</strong>
@@ -1962,14 +2044,18 @@
         </div>
 
         <div class="local-seo-links">
-          <h3 class="local-seo-links-title">Pages dédiées par secteur et spécialité (Gironde &amp; 47m)</h3>
+          <h3 class="local-seo-links-title">Pages dédiées par ville, spécialité et tarif (Gironde &amp; 47m)</h3>
           <div class="local-seo-grid">
             <a href="/location-nacelle-bordeaux/" class="local-seo-pill"><span>Camion nacelle Bordeaux (33000)</span><span>→</span></a>
             <a href="/location-nacelle-merignac/" class="local-seo-pill"><span>Camion nacelle Mérignac (33700)</span><span>→</span></a>
-            <a href="/location-nacelle-gironde/" class="local-seo-pill"><span>Camion nacelle Gironde (Arcachon, Libourne)</span><span>→</span></a>
+            <a href="/location-nacelle-pessac-talence/" class="local-seo-pill"><span>Camion nacelle Pessac &amp; Talence</span><span>→</span></a>
+            <a href="/location-nacelle-arcachon/" class="local-seo-pill"><span>Camion nacelle Bassin d'Arcachon</span><span>→</span></a>
+            <a href="/location-nacelle-libourne-blaye/" class="local-seo-pill"><span>Camion nacelle Libourne &amp; Blaye</span><span>→</span></a>
+            <a href="/location-nacelle-gironde/" class="local-seo-pill"><span>Camion nacelle Gironde (33)</span><span>→</span></a>
             <a href="/nacelle-grande-hauteur-47m/" class="local-seo-pill"><span>Nacelle Grande Hauteur 47 mètres</span><span>→</span></a>
             <a href="/nacelle-electricite-bt-ht/" class="local-seo-pill"><span>Nacelle Habilitation Électrique BT/HT</span><span>→</span></a>
             <a href="/nacelle-elagage-toiture-facade/" class="local-seo-pill"><span>Nacelle Élagage, Toiture &amp; Façade</span><span>→</span></a>
+            <a href="/tarif-location-camion-nacelle-avec-chauffeur/" class="local-seo-pill"><span>Tarif camion nacelle avec chauffeur</span><span>→</span></a>
           </div>
         </div>
       </div>
@@ -2204,22 +2290,23 @@
         </div>
 
         <div class="footer-col">
-          <h4>Prestations</h4>
+          <h4>Prestations &amp; Tarifs</h4>
           <ul class="footer-links-list">
+            <li><a href="/tarif-location-camion-nacelle-avec-chauffeur/">Tarif camion nacelle avec chauffeur</a></li>
             <li><a href="/nacelle-grande-hauteur-47m/">Nacelle Grande Hauteur 47m</a></li>
             <li><a href="/nacelle-electricite-bt-ht/">Habilitations Électriques BT &amp; HT</a></li>
             <li><a href="/nacelle-elagage-toiture-facade/">Élagage, Toiture &amp; Façade</a></li>
-            <li><a href="#prestations">Accès Centrales Nucléaires</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Secteurs</h4>
+          <h4>Secteurs Gironde</h4>
           <ul class="footer-links-list">
-            <li><a href="/location-nacelle-merignac/">Camion nacelle Mérignac (33700)</a></li>
-            <li><a href="/location-nacelle-bordeaux/">Camion nacelle Bordeaux (33000)</a></li>
-            <li><a href="/location-nacelle-gironde/">Camion nacelle Gironde (33)</a></li>
-            <li><a href="#secteurs">Nouvelle-Aquitaine &amp; France</a></li>
+            <li><a href="/location-nacelle-merignac/">Mérignac (33700)</a></li>
+            <li><a href="/location-nacelle-bordeaux/">Bordeaux (33000)</a></li>
+            <li><a href="/location-nacelle-pessac-talence/">Pessac, Talence &amp; Gradignan</a></li>
+            <li><a href="/location-nacelle-arcachon/">Bassin d'Arcachon</a></li>
+            <li><a href="/location-nacelle-libourne-blaye/">Libourne, Saint-Émilion &amp; Blaye</a></li>
           </ul>
         </div>
 
@@ -2494,6 +2581,34 @@
           trackEvent('appels');
         });
       });
+
+      // 7. Formulaire Rappel Express 1-clic (Hero)
+      var quickForm = document.getElementById('form-quick-callback');
+      var quickMsg = document.getElementById('quick-callback-msg');
+      var quickBtn = document.getElementById('btn-quick-callback');
+      if (quickForm) {
+        quickForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          var telVal = document.getElementById('quick-tel-hero').value.trim();
+          if (telVal.replace(/\D/g, '').length < 8) {
+            alert('Veuillez saisir un numéro de téléphone valide.');
+            return;
+          }
+          quickBtn.disabled = true;
+          quickBtn.textContent = 'Envoi…';
+          try {
+            trackEvent('devis');
+            await fetch('https://formsubmit.co/ajax/z.nacelles@gmail.com', {
+              method: 'POST',
+              body: new FormData(quickForm),
+              headers: { 'Accept': 'application/json' }
+            });
+          } catch (err) {}
+          quickForm.style.display = 'none';
+          quickMsg.style.display = 'block';
+          quickMsg.textContent = '✓ Demande envoyée ! Notre opérateur vous rappelle au ' + telVal + ' sous 15 min.';
+        });
+      }
     })();
   </script>
 </body>
